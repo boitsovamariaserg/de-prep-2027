@@ -17,11 +17,10 @@
 ## Скриншоты прототипов
 
 ### 1. Основная форма записи
-![Форма записи](<img width="1374" height="1208" alt="2026-12-07_08-55-17" src="https://github.com/user-attachments/assets/4bbae17e-7cb6-4707-89f9-7a3e0f39cecd" />)
+![Форма записи](https://github.com/boitsovamariaserg/de-prep-2027/blob/1e3fa5b56b85e54cd369f548da8c282d049a5ecc/proto/2026-12-07_08-55-17.png)
 
 ### 2. Ошибки валидации
-![Ошибки валидации](<img width="524" height="470" alt="2026-12-07_09-08-57" src="https://github.com/user-attachments/assets/41e72c53-b155-4b6f-a9d9-955b31010050" />
-)
+![Ошибки валидации](https://github.com/boitsovamariaserg/de-prep-2027/blob/1e3fa5b56b85e54cd369f548da8c282d049a5ecc/proto/2026-12-07_09-08-57.png)
 
 ### 3. Экран успеха
-![Экран успеха](<img width="1380" height="1198" alt="2026-12-07_08-55-32" src="https://github.com/user-attachments/assets/a4a2f1d2-dd7c-4e65-a2e3-87a0f9161191" />)
+![Экран успеха](https://github.com/boitsovamariaserg/de-prep-2027/blob/1e3fa5b56b85e54cd369f548da8c282d049a5ecc/proto/2026-12-07_08-55-32.png)
