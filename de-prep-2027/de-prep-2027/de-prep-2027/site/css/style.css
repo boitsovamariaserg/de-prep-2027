@@ -1,0 +1,589 @@
+:root {
+  --peach: #f4cbb0;
+  --mint: #8ab4ac;
+  --text: #4f4f4f;
+  --dark: #333;
+  --star: #ffe875;
+  --avatar: #d9d9d9;
+  --white: #fff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  font:
+    clamp(0.875rem, 0.82rem + 0.25vw, 1rem) / 1.4 Arial,
+    sans-serif;
+  color: var(--text);
+  background: var(--white);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Резиновый контейнер */
+.container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(12px, 2.5vw, 24px) clamp(12px, 3vw, 20px) 28px;
+}
+
+/* Шапка и бургер-меню */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 700;
+}
+
+.logo img {
+  object-fit: contain;
+  margin-bottom: 6px;
+}
+
+.tagline {
+  font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem);
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.burger-checkbox {
+  display: none;
+}
+
+.burger-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 34px;
+  height: 24px;
+  cursor: pointer;
+  margin: 8px auto 4px;
+}
+
+.burger-btn span {
+  display: block;
+  height: 4px;
+  width: 100%;
+  background: var(--mint);
+  border-radius: 4px;
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(12px, 3vw, 24px);
+  margin-top: 8px;
+  font-weight: 600;
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+}
+
+.nav a:hover {
+  color: var(--mint);
+}
+
+/* Заголовки секций через clamp() */
+.section-title {
+  text-align: center;
+  font-size: clamp(1.45rem, 1.2rem + 1.2vw, 1.9rem);
+  font-weight: 700;
+  color: var(--text);
+  margin: 8px 0 14px;
+}
+
+/* 3 анимации акцентов */
+@keyframes pulse-cta {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(244, 203, 176, 0.75);
+  }
+  70% {
+    transform: scale(1.015);
+    box-shadow: 0 0 0 12px rgba(244, 203, 176, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(244, 203, 176, 0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Кнопки */
+.btn {
+  display: inline-block;
+  background: var(--peach);
+  color: var(--white);
+  font-weight: 700;
+  border-radius: 16px;
+  font-size: clamp(1.15rem, 1rem + 1.2vw, 2rem);
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.btn--cta {
+  width: 100%;
+  padding: 16px;
+  animation: pulse-cta 2.2s infinite ease-in-out;
+}
+
+.btn--cta:hover {
+  animation-play-state: paused;
+}
+
+.btn--courses {
+  padding: clamp(16px, 2.5vw, 28px) clamp(28px, 5vw, 64px);
+  text-align: center;
+}
+
+/* Страница курсов: резиновая сетка без media-поломок */
+.courses__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 18px 20px;
+  margin-bottom: 18px;
+}
+
+.course-card {
+  background: var(--mint);
+  color: var(--white);
+  border-radius: 18px;
+  padding: 12px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  animation: fade-up 0.55s ease-out forwards;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.course-card:nth-child(1) {
+  animation-delay: 0.08s;
+}
+.course-card:nth-child(2) {
+  animation-delay: 0.18s;
+}
+.course-card:nth-child(3) {
+  animation-delay: 0.28s;
+}
+.course-card:nth-child(4) {
+  animation-delay: 0.38s;
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(138, 180, 172, 0.35);
+}
+
+.course-card__title {
+  font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+  font-style: italic;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.course-card__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+}
+
+.course-card__img {
+  object-fit: cover;
+  border-radius: 16px;
+  background: var(--white);
+  flex-shrink: 0;
+}
+
+.course-card__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: stretch;
+  flex: 1 1 160px;
+  font-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.82rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.btn--small {
+  align-self: flex-end;
+  font-size: clamp(0.9rem, 0.85rem + 0.25vw, 1rem);
+  font-style: italic;
+  padding: 6px 18px;
+  border-radius: 14px;
+  margin-top: 8px;
+}
+
+/* Страница курсов: резиновая сетка тарифов */
+.tariffs {
+  margin-bottom: 22px;
+}
+
+.tariffs__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 14px 20px;
+}
+
+.tariff-card {
+  background: var(--mint);
+  color: var(--white);
+  border-radius: 18px;
+  padding: 10px 18px;
+  min-height: 76px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  transition: transform 0.25s ease;
+}
+
+.tariff-card:hover {
+  transform: translateY(-4px);
+}
+
+.tariff-card h3 {
+  font-size: clamp(1.35rem, 1.2rem + 0.7vw, 1.75rem);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.tariff-card p {
+  font-size: clamp(0.82rem, 0.78rem + 0.2vw, 0.92rem);
+  font-style: italic;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.tariff-card--left p {
+  text-align: left;
+  line-height: 1.15;
+}
+
+.btn--tariff-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.75rem, 1.4rem + 1.8vw, 2.85rem);
+  font-style: italic;
+  font-weight: 700;
+  border-radius: 18px;
+  min-height: 76px;
+  padding: 12px;
+  animation: pulse-cta 2.2s infinite ease-in-out;
+}
+
+.btn--tariff-cta:hover {
+  animation-play-state: paused;
+}
+
+/* Главная страница: Hero и Преимущества */
+.hero {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(1.2rem, 1rem + 1vw, 1.55rem);
+  font-weight: 400;
+  margin-bottom: 16px;
+}
+
+.advantages {
+  background: var(--mint);
+  color: var(--white);
+  border-radius: 18px;
+  padding: clamp(16px, 3vw, 22px) clamp(18px, 4vw, 32px);
+  margin-bottom: 24px;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.advantages h2 {
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.65rem);
+  margin-bottom: 10px;
+}
+
+.advantages ul {
+  padding-left: 20px;
+  font-size: clamp(0.9rem, 0.85rem + 0.25vw, 1.06rem);
+}
+
+.advantages li + li {
+  margin-top: 6px;
+}
+
+/* Главная страница: Отзывы */
+.reviews {
+  margin-bottom: 28px;
+}
+
+.reviews input {
+  display: none;
+}
+
+.reviews__top {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
+}
+
+.arrow {
+  color: var(--peach);
+  font-size: clamp(1.8rem, 1.5rem + 1vw, 2.25rem);
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+}
+
+.arrow:hover {
+  opacity: 0.8;
+}
+
+.reviews__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 18px;
+}
+
+#slide-1:checked ~ .reviews__list .card:nth-child(4),
+#slide-2:checked ~ .reviews__list .card:nth-child(1) {
+  display: none;
+}
+
+.card {
+  border: 3px solid var(--mint);
+  border-radius: 22px;
+  padding: 14px 16px;
+  min-height: 165px;
+  opacity: 0;
+  animation: fade-up 0.6s ease-out forwards;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(138, 180, 172, 0.3);
+}
+
+.card__head {
+  position: relative;
+  padding-left: 52px;
+  margin-bottom: 8px;
+}
+
+.card__head::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--avatar);
+}
+
+.card__head b {
+  display: block;
+  font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
+  font-style: italic;
+  color: var(--dark);
+}
+
+.card__head span {
+  color: var(--star);
+  font-style: normal;
+  font-size: 18px;
+}
+
+.card__head small {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.card p {
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 600;
+  padding-left: 26px;
+}
+
+/* Подвал (общий для обеих страниц) */
+.footer h2 {
+  text-align: center;
+  font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.4rem);
+  margin-bottom: 10px;
+}
+
+.footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 0 clamp(0px, 3vw, 36px);
+}
+
+.footer address {
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(0.9rem, 0.85rem + 0.35vw, 1.125rem);
+  word-break: break-word;
+}
+
+.footer address p + p {
+  margin-top: 10px;
+}
+
+.footer__line {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(0.88rem, 0.82rem + 0.25vw, 1rem);
+  word-break: break-word;
+}
+
+/* Бургер-меню и адаптив для узких смартфонов (320px - 480px) */
+@media (max-width: 480px) {
+  .burger-btn {
+    display: flex;
+  }
+
+  .nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: var(--mint);
+    color: var(--white);
+    border-radius: 14px;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .nav a:hover {
+    color: var(--peach);
+  }
+
+  .burger-checkbox:checked ~ .nav {
+    display: flex;
+  }
+
+  .burger-checkbox:checked + .burger-btn span:nth-child(1) {
+    transform: translateY(10px) rotate(45deg);
+  }
+
+  .burger-checkbox:checked + .burger-btn span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .burger-checkbox:checked + .burger-btn span:nth-child(3) {
+    transform: translateY(-10px) rotate(-45deg);
+  }
+
+  /* Защита от вылезания и сплющивания картинок при фиксированном style в HTML */
+  .logo img,
+  .course-card__img {
+    height: auto !important;
+  }
+
+  .course-card__body {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn--small {
+    align-self: stretch;
+    text-align: center;
+  }
+
+  .tariff-card--left p {
+    text-align: center;
+  }
+
+  .footer__row {
+    flex-direction: column;
+    text-align: center;
+  }
+  .btn--courses {
+    width: 100%;
+  }
+  .footer__line {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+/* Учёт prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .course-card,
+  .card {
+    opacity: 1 !important;
+  }
+}
