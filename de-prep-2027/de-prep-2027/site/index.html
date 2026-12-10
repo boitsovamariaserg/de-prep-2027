@@ -11,7 +11,6 @@
       <header class="header">
         <a class="logo" href="index.html">
           <img src="img/logo.png" alt="Language School" />
-          <span>LANGUAGE SCHOOL</span>
         </a>
         <nav class="nav">
           <a href="index.html">Главная</a>
@@ -43,57 +42,69 @@
           </ul>
         </section>
 
-        <section class="reviews">
-          <input type="radio" name="slide" id="slide-1" checked />
-          <input type="radio" name="slide" id="slide-2" />
-
+        <!-- ОБНОВЛЁННЫЙ БЛОК ОТЗЫВОВ (JS-СЛАЙДЕР) -->
+        <section class="reviews slider" tabindex="0">
           <div class="reviews__top">
-            <label for="slide-1" class="arrow">&#8592;</label>
+            <button type="button" class="arrow slider__prev" aria-label="Назад">←</button>
             <h2>Наши отзывы</h2>
-            <label for="slide-2" class="arrow">&#8594;</label>
+            <button type="button" class="arrow slider__next" aria-label="Вперёд">→</button>
           </div>
 
-          <div class="reviews__list">
-            <article class="card">
-              <div class="card__head">
-                <b>Ольга <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span></b>
-                <small>Курс: Английский</small>
-              </div>
-              <p>
-                Учителя супер!!!<br />После первых занятий уже смогла читать
-                простые рассказы и переводить их на русский
-              </p>
-            </article>
+          <div class="slider__viewport">
+            <div class="slider__track">
+              <!-- Слайд 1 -->
+              <div class="slider__slide">
+                <article class="card">
+                  <div class="card__head">
+                    <b>Ольга <span>★★★★★</span></b>
+                    <small>Курс: Английский</small>
+                  </div>
+                  <p>
+                    Учителя супер!!!<br />После первых занятий уже смогла читать
+                    простые рассказы и переводить их на русский
+                  </p>
+                </article>
 
-            <article class="card">
-              <div class="card__head">
-                <b>Женя <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span></b>
-                <small>Курс: Испанский</small>
+                <article class="card">
+                  <div class="card__head">
+                    <b>Женя <span>★★★★★</span></b>
+                    <small>Курс: Испанский</small>
+                  </div>
+                  <p>
+                    Купил курс испанского, после первых занятий смог самостоятельно
+                    поддерживать простые диалоги
+                  </p>
+                </article>
               </div>
-              <p>
-                Купил курс испанского, после первых занятий смог самостоятельно
-                поддерживать простые диалоги
-              </p>
-            </article>
 
-            <article class="card">
-              <div class="card__head">
-                <b>Анна <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span></b>
-                <small>Курс: Китайский</small>
-              </div>
-              <p>Язык сложный, но преподаватели помогли в нем разобраться</p>
-            </article>
+              <!-- Слайд 2 -->
+              <div class="slider__slide">
+                <article class="card">
+                  <div class="card__head">
+                    <b>Анна <span>★★★★★</span></b>
+                    <small>Курс: Китайский</small>
+                  </div>
+                  <p>Язык сложный, но преподаватели помогли в нем разобраться</p>
+                </article>
 
-            <article class="card">
-              <div class="card__head">
-                <b>Максим <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span></b>
-                <small>Курс: Немецкий</small>
+                <article class="card">
+                  <div class="card__head">
+                    <b>Максим <span>★★★★★</span></b>
+                    <small>Курс: Немецкий</small>
+                  </div>
+                  <p>
+                    Занимаюсь индивидуально, за два месяца подтянул разговорный язык
+                    для переезда
+                  </p>
+                </article>
               </div>
-              <p>
-                Занимаюсь индивидуально, за два месяца подтянул разговорный язык
-                для переезда
-              </p>
-            </article>
+            </div>
+          </div>
+
+          <!-- Точки навигации -->
+          <div class="slider__dots">
+            <button type="button" class="slider__dot active" aria-label="Слайд 1"></button>
+            <button type="button" class="slider__dot" aria-label="Слайд 2"></button>
           </div>
         </section>
       </main>
@@ -113,5 +124,8 @@
         </div>
       </footer>
     </div>
+
+    <!-- Подключаем скрипт слайдера -->
+    <script src="js/slider.js"></script>
   </body>
 </html>
